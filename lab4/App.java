@@ -1,12 +1,15 @@
 package lab4;
 
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -23,13 +26,26 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
       
-      Button btn = new Button("Click ME ");
+      Button btn = new Button("submitted ");
       VBox vbox = new VBox();
-      TextField textField = new TextField();
-      Button submitBtn = new Button("Submit");
-submitBtn.setOnAction(e -> {
-    System.out.println("Submitted: "+ textField.getText());
-});
+     
+      TextField txt = new TextField();
+      Label lb1 = new Label("see text here");
+
+
+      vbox.getChildren().addAll(txt, btn, lb1);
+      btn.setOnAction(e -> {
+        System.out.println("Submitted: "+ txt.getText());
+        lb1.setText(txt.getText());
+      });
+
+
+
+
+//       Button submitBtn = new Button("Submit");
+// submitBtn.setOnAction(e -> {
+//     System.out.println("Submitted: "+ textField.getText());
+// });
 
 
 
@@ -45,16 +61,25 @@ submitBtn.setOnAction(e -> {
 //       vbox.getChildren().add(btn);
 
 
-Scene scene = new Scene(new StackPane(btn), 400, 300);
+Scene scene = new Scene(vbox, 400, 300);
 scene.setOnKeyPressed(e -> {
     if (e.getCode() == KeyCode.ENTER){
         System.out.println("Enter key pressed!");
     }
 });
 
-scene.setOnKeyReleased(e ->{
-    System.out.println("key released: "+ e.getCode());
-} );
+scene.setOnKeyReleased(new EventHandler<KeyEvent>() {
+    @Override
+    public void handle(KeyEvent e){
+        System.out.println("key released: "+ e.getCode());
+        lb1.setText(e.getCode().toString());
+    }
+});
+
+
+// scene.setOnKeyReleased(e ->{
+//     System.out.println("key released: "+ e.getCode());
+// } );
 
       
 
@@ -66,7 +91,7 @@ scene.setOnKeyReleased(e ->{
 
 
 
-   
+
     static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
